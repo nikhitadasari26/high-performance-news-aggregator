@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  news-aggregator:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: news-aggregator:latest
+    container_name: news-aggregator
+    ports:
+      - "${PORT:-3000}:80"
+    restart: unless-stopped
+    environment:
+      - NODE_ENV=production
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost/"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    labels:
+      - "com.docker.compose.project=news-aggregator"
+      - "description=High-Performance HackerNews Aggregator"
