@@ -258,7 +258,3 @@ xdg-open stats.html
 5. Look for **long tasks** (red triangle, >50ms) in the flame chart
 
 ---
-
-## 📝 License
-
-MIT
