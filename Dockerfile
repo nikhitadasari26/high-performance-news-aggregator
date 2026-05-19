@@ -1,7 +1,7 @@
 # ============================================================
 # Stage 1: Build the React application
 # ============================================================
-FROM node:20-alpine AS builder
+FROM node:22-alpine AS builder
 
 WORKDIR /app
 
@@ -9,7 +9,8 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 
 # Install all dependencies (including devDependencies for build)
-RUN npm ci
+# Use npm install instead of npm ci to handle lock file differences across Node versions
+RUN npm install --prefer-offline
 
 # Copy the rest of the source code
 COPY . .
